@@ -145,16 +145,16 @@ class SaleController extends Controller
             ]);
         }
     
-        $sale = Sale::insertGetId([
-            'sale_date' => now(),
-            'total_price' => $totalPrice,
-            'total_pay' => $totalPay,
-            'total_return' => $totalPay - $totalPrice,
-            'customer_id' => $customer->id,
-            'user_id' => Auth::user()->id,
-            'poin' => $addPoint ?? 0,
-            'total_poin' => $customer->poin,
-        ]);
+        $sale = Sale::create([
+    'sale_date' => now(),
+    'total_price' => (int) $totalPrice,
+    'total_pay' => (int) $totalPay,
+    'total_return' => (int) ($totalPay - $totalPrice),
+    'customer_id' => $customer->id,
+    'user_id' => Auth::id(),
+    'poin' => $addPoint ?? 0,
+    'total_poin' => $customer->poin,
+]);
     
         foreach ($products as $product) {
             DetailSale::create([
